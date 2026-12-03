@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manguluru Temporal WebGIS | Sentinel-2, 2018 to 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lib/leaflet/leaflet.css">
+<link rel="stylesheet" href="css/style.css?v=6">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#home">Manguluru WebGIS</a>
+  <nav aria-label="Sections">
+    <a href="#aoi">Area of Interest</a>
+    <a href="#explorer">Explorer</a>
+    <a href="#charts">LULC Analytics</a>
+  </nav>
+</header>
+
+<main>
+<!-- HOME -->
+
+<section id="home" class="hero">
+  <div class="hero-text">
+    <h1>MANGULURU GEOEXPLORER</h1>
+    <h3>Exploring Nine Years of Landscape Change Through Sentinel-2</h3>
+    <p> From coastal waters to expanding urban landscapes,
+        discover how Manguluru evolves through the lens of
+        Sentinel-2. Explore satellite imagery across 2018–2026
+        and uncover the changing patterns of the land.</p>
+    <a class="btn" href="#explorer">Open the explorer</a>
+  </div>
+  <figure id="heroPlate" class="plate" tabindex="0" role="button" aria-label="Animated preview of the satellite imagery. Click to step to next frame">
+    <img id="heroImg" alt="Satellite image of Manguluru District">
+    <figcaption>
+      <span id="heroYear">2018</span>
+      <span id="heroTag">TCC</span>
+      <span class="hero-hint">Click preview to step frame</span>
+    </figcaption>
+  </figure>
+</section>
+
+
+
+<!-- AREA OF INTEREST (Study Area, Data & Method) -->
+<section id="aoi" class="band">
+  <div class="wrap reveal">
+    <div class="aoi-head">
+      <h2>Area of Interest</h2>
+    </div>
+
+    <div id="aoiViewport" class="aoi-viewport">
+      <div class="aoi-progress" aria-hidden="true"><div id="aoiProgressBar" class="aoi-progress-bar"></div></div>
+      <div id="aoiTrack" class="aoi-track">
+
+        <!-- SLIDE 1: GEOGRAPHY & BOUNDS -->
+        <article class="aoi-slide is-active" role="tabpanel" aria-label="Geography and Bounds">
+          <div class="two aoi-geo">
+            <div>
+              <h3>Coastal Geography &amp; Urban Footprint</h3>
+              <p class="aoi-lead">Manguluru spans a compact <mark class="hl hl-veg">375.6 km²</mark> coastal-estuarine corridor on Karnataka’s Arabian Sea coast, clipped cleanly across all <mark class="hl">9 annual epochs (2018–2026)</mark>.</p>
+              <div class="aoi-zones">
+                <div class="aoi-zone">
+                  <strong>Estuarine &amp; Barrier Coast</strong>
+                  <p>The perennial <mark class="hl">Netravati</mark> (south) and <mark class="hl">Gurupura</mark> (north) rivers merge behind a narrow sandspit beside Panambur, Tannirbhavi, and Ullal beaches.</p>
+                </div>
+                <div class="aoi-zone">
+                  <strong>Lateritic Plateaus &amp; Foothills</strong>
+                  <p>Low alluvial plains climb eastward onto dissected laterite—including the <mark class="hl">Bajpe plateau</mark>—toward the Western Ghats edge.</p>
+                </div>
+                <div class="aoi-zone">
+                  <strong>Port, Industrial &amp; Urban Corridors</strong>
+                  <p>Captures <mark class="hl hl-veg">New Manguluru Port</mark>, the Baikampady industrial belt, and dense growth along <mark class="hl">NH-66 &amp; NH-75</mark> within a 2,104-vertex boundary.</p>
+                </div>
+              </div>
+            </div>
+            <figure class="aoi-location-map">
+              <img src="data/Location%20Map.jpg.jpeg" width="540" height="382" alt="Location map of Mangaluru Taluk within Dakshina Kannada district and Karnataka">
+            </figure>
+          </div>
+        </article>
+
+        <!-- SLIDE 2: INTERACTIVE COMPARE SLIDER -->
+        <article class="aoi-slide" role="tabpanel" aria-label="Interactive Wipe Slider">
+          <h3>Interactive AOI Wipe Comparison</h3>
+          <div class="aoi-compare-bar">
+            <div class="aoi-presets" role="group" aria-label="Comparison mode">
+              <button class="aoi-preset" type="button" data-mode="tcc-fcc" aria-pressed="true">TCC vs FCC (2026)</button>
+              <button class="aoi-preset" type="button" data-mode="tcc-years" aria-pressed="false">2018 vs 2026 (TCC)</button>
+              <button class="aoi-preset" type="button" data-mode="fcc-years" aria-pressed="false">2018 vs 2026 (FCC)</button>
+            </div>
+            <span id="aoiSplitReadout" class="aoi-split-readout">Split: 50%</span>
+          </div>
+          <div class="aoi-compare-grid">
+            <div class="compare-stage" id="compareStage">
+              <img id="cmpRightImg" src="data/FCC/FCC_2026_med.webp" alt="Right comparison satellite view of Manguluru AOI">
+              <img id="cmpLeftImg" class="compare-top" src="data/TCC/TCC_2026_med.webp" alt="Left comparison satellite view of Manguluru AOI">
+              <span id="cmpLeftTag" class="compare-tag left">TCC 2026</span>
+              <span id="cmpRightTag" class="compare-tag right">FCC 2026</span>
+              <div id="cmpDivider" class="compare-divider"></div>
+              <div id="cmpKnob" class="compare-knob" aria-hidden="true">&#8596;</div>
+              <input id="aoiCompareRange" class="compare-range" type="range" min="5" max="95" value="50" aria-label="Drag to compare satellite layers across the Area of Interest">
+            </div>
+          </div>
+        </article>
+
+        <!-- SLIDE 3: SPECTRAL BANDS & INDICES -->
+        <article class="aoi-slide" role="tabpanel" aria-label="Spectral Bands and Indices">
+          <h3>Sentinel-2 MSI Spectral Bands &amp; Derived Products</h3>
+          <div class="aoi-chips" aria-label="Mission specifications">
+            <span class="aoi-chip">Sentinel-2A / 2B MSI</span>
+            <span class="aoi-chip">13 Spectral Bands</span>
+            <span class="aoi-chip">5-Day Revisit</span>
+            <span class="aoi-chip">290 km Swath</span>
+          </div>
+          <div class="two">
+            <table>
+              <caption>Spectral Bands Used</caption>
+              <thead><tr><th>Band</th><th>Wavelength / GSD</th><th>Primary Role in AOI</th></tr></thead>
+              <tbody>
+                <tr><td><strong>B2</strong> Blue</td><td>490 nm · 10 m</td><td>Shallow coastal water, sediment &amp; haze</td></tr>
+                <tr><td><strong>B3</strong> Green</td><td>560 nm · 10 m</td><td>Canopy reflectance &amp; NDWI water contrast</td></tr>
+                <tr><td><strong>B4</strong> Red</td><td>665 nm · 10 m</td><td>Chlorophyll absorption, roads &amp; bare soil</td></tr>
+                <tr><td><strong>B8</strong> NIR</td><td>842 nm · 10 m</td><td>Vegetation cellular structure &amp; shoreline edges</td></tr>
+                <tr><td><strong>B11</strong> SWIR-1</td><td>1610 nm · 20 m</td><td>Moisture stress, impervious surfaces &amp; dry soil</td></tr>
+              </tbody>
+            </table>
+            <table>
+              <caption>Composites &amp; Spectral Indices</caption>
+              <thead><tr><th>Product</th><th>Band Mapping / Formula</th><th>Target Feature</th></tr></thead>
+              <tbody>
+                <tr><td><strong>TCC</strong></td><td>R: B4 · G: B3 · B2</td><td>Natural-eye coastal &amp; urban view</td></tr>
+                <tr><td><strong>FCC</strong></td><td>R: B8 · G: B4 · B3</td><td>Active vegetation (red) vs water (black)</td></tr>
+                <tr><td><strong>NDVI</strong></td><td>(B8 − B4) / (B8 + B4)</td><td>Vegetation density &amp; canopy vigour</td></tr>
+                <tr><td><strong>NDWI</strong></td><td>(B3 − B11) / (B3 + B11)</td><td>Estuaries, rivers &amp; open water bodies</td></tr>
+                <tr><td><strong>NDBI</strong></td><td>(B11 − B8) / (B11 + B8)</td><td>Urban rooftops, ports &amp; impervious land</td></tr>
+                <tr><td><strong>BSI</strong></td><td>((B11+B4)−(B8+B2)) / sum</td><td>Laterite quarries, exposed soil &amp; sand</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+      </div>
+    </div>
+
+    <div id="aoiDots" class="aoi-dots" role="tablist" aria-label="Area of Interest slides">
+      <button class="aoi-dot is-active" type="button" role="tab" aria-selected="true" data-slide="0" aria-label="Slide 1: Geography and Bounds" title="Geography &amp; Bounds (click to pause)"></button>
+      <button class="aoi-dot" type="button" role="tab" aria-selected="false" data-slide="1" aria-label="Slide 2: Interactive Wipe Comparison" title="Interactive Wipe Comparison (click to pause)"></button>
+      <button class="aoi-dot" type="button" role="tab" aria-selected="false" data-slide="2" aria-label="Slide 3: Spectral Bands and Indices" title="Spectral Bands &amp; Indices (click to pause)"></button>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORER -->
+<section id="explorer" class="band dark">
+  <div class="wrap">
+    <h2>Temporal explorer</h2>
+    <div id="explorerLayout" class="explorer-layout">
+      <div class="explorer-main">
+        <div class="viewer">
+          <div id="map" role="application" aria-label="Interactive map"></div>
+          <div id="badge" class="badge"></div>
+          <div class="viewer-top-right">
+            <div id="coords" class="coords">Move the cursor over the map</div>
+            <button id="dlCurrentBtn" class="map-dl-btn" type="button" title="Download current map (TCC 2018 WebP)" aria-label="Download current map (TCC 2018 WebP)">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.5v8"/>
+                <path d="M4.75 7.5 8 10.75 11.25 7.5"/>
+                <path d="M2.5 13.5h11"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="controls">
+          <div class="row">
+            <button id="play" class="btn sm" aria-pressed="false">Play</button>
+            <div id="years" class="years" role="group" aria-label="Select year"></div>
+          </div>
+
+          <div id="prod" class="layer-selector" role="group" aria-label="Select satellite visualization">
+            <button data-p="TCC" aria-pressed="true">TCC</button>
+            <button data-p="FCC" aria-pressed="false">FCC</button>
+            <button data-p="NDVI" aria-pressed="false">NDVI</button>
+            <button data-p="NDWI" aria-pressed="false">NDWI</button>
+            <button data-p="NDBI" aria-pressed="false">NDBI</button>
+            <button data-p="BSI" aria-pressed="false">BSI</button>
+            <button data-p="LULC" aria-pressed="false">LULC</button>
+            <button data-p="CHANGE" aria-pressed="false">Change Detection</button>
+          </div>
+
+          <div class="row">
+            <label>Speed
+              <select id="speed"><option value="1500">Fast</option><option value="2500" selected>Medium</option><option value="4000">Slow</option></select>
+            </label>
+            <label>Opacity <input id="op" type="range" min="0.1" max="1" step="0.05" value="1"></label>
+            <label>Basemap
+              <select id="base"><option>Satellite</option><option>Streets</option><option>None</option></select>
+            </label>
+            <label class="chk"><input id="bnd" type="checkbox" checked> District boundary</label>
+            <button id="reset" class="btn sm ghost">Zoom to district</button>
+          </div>
+          <p id="bandline" class="bandline"></p>
+        </div>
+      </div>
+
+      <div class="explorer-sidebar">
+        <aside id="legendPanel" class="legend-panel" aria-label="Map legend">
+          <div class="legend-head">
+            <div>
+              <span class="legend-kicker">Legend</span>
+              <h3 id="legendTitle">True Colour Composite</h3>
+              <span id="legendMeta" class="legend-meta">2018</span>
+            </div>
+            <button id="legendToggle" class="legend-toggle" type="button" aria-expanded="true" aria-controls="legendBody">Hide</button>
+          </div>
+          <div id="legendBody" class="legend-body" aria-live="polite"></div>
+        </aside>
+
+        <section id="measurePanel" class="tool-panel" aria-label="Map measurement tool">
+          <div class="tool-head">
+            <div>
+              <span class="legend-kicker">Tools</span>
+              <h3>Measurement</h3>
+            </div>
+            <span id="measureModeBadge" class="tool-status">Off</span>
+          </div>
+          <div class="tool-actions" role="group" aria-label="Measurement mode">
+            <button id="measureDistBtn" class="tool-btn" type="button" aria-pressed="false">Distance</button>
+            <button id="measureAreaBtn" class="tool-btn" type="button" aria-pressed="false">Area</button>
+            <button id="measureUndoBtn" class="tool-btn ghost" type="button" disabled>Undo</button>
+            <button id="measureClearBtn" class="tool-btn ghost" type="button" disabled>Clear Measurement</button>
+          </div>
+          <div id="measureResult" class="measure-result" aria-live="polite">
+            <p id="measureHint" class="measure-hint">Select Distance or Area, then click points on the map.</p>
+            <dl id="measureMetrics" class="measure-metrics" hidden></dl>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LULC ANALYTICS & TRANSITION CHARTS -->
+<section id="charts" class="wrap charts-section reveal">
+  <div class="charts-head">
+    <div>
+      <h2 id="chartsTitle">LULC Comparison &amp; Transition Analytics (2018–2026)</h2>
+      <p id="chartsLead" class="lead">Select LULC or Change Detection in the Explorer to view and export its corresponding chart.</p>
+    </div>
+    <div id="chartActions" class="chart-actions" hidden>
+      <select id="chartFormat" class="chart-format" aria-label="Chart download format">
+        <option value="png">PNG</option>
+        <option value="svg">SVG</option>
+        <option value="webp">WebP</option>
+      </select>
+      <button id="dlChartBtn" class="btn sm" type="button">Download Chart</button>
+    </div>
+  </div>
+  <div id="chartPlaceholder" class="chart-placeholder">
+    <p>No LULC analytics layer is currently selected in the Explorer. Choose a layer below or in the Explorer controls:</p>
+    <div class="chart-placeholder-btns">
+      <button id="chartPickLulc" class="btn sm" type="button">Show LULC Bar Graph</button>
+      <button id="chartPickChange" class="btn sm ghost-dark" type="button">Show Change Detection Sankey</button>
+    </div>
+  </div>
+  <div class="charts-stack">
+    <article id="chartComparisonCard" class="chart-card" hidden>
+      <div id="chartComparison" class="plotly-chart" aria-label="Interactive LULC Comparison 2018 to 2026 chart"></div>
+    </article>
+    <article id="chartSankeyCard" class="chart-card" hidden>
+      <div id="chartSankey" class="plotly-chart" aria-label="Interactive Mangaluru LULC Sankey Transition 2018 to 2026 chart"></div>
+    </article>
+  </div>
+</section>
+</main>
+
+<script src="lib/leaflet/leaflet.js"></script>
+<script src="lib/plotly/plotly.min.js"></script>
+<script src="js/boundary.js"></script>
+<script src="js/app.js?v=3"></script>
+<script src="js/charts.js"></script>
+</body>
+</html>

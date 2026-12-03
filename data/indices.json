@@ -1,0 +1,37 @@
+{
+  "indices": {
+    "MANGLORE_BSI_JAN": {
+      "years": [
+        2018,
+        2026
+      ],
+      "path_pattern": "data/indices/MANGLORE_BSI_JAN/MANGLORE_BSI_JAN_{year}_{size}.webp"
+    },
+    "MANGLORE_NDWI_JAN": {
+      "years": [
+        2018,
+        2026
+      ],
+      "path_pattern": "data/indices/MANGLORE_NDWI_JAN/MANGLORE_NDWI_JAN_{year}_{size}.webp"
+    },
+    "MANGLORE_NDBI_JAN": {
+      "years": [
+        2018,
+        2026
+      ],
+      "path_pattern": "data/indices/MANGLORE_NDBI_JAN/MANGLORE_NDBI_JAN_{year}_{size}.webp"
+    },
+    "MANGLORE_NDVI_JAN": {
+      "years": [
+        2018,
+        2026
+      ],
+      "path_pattern": "data/indices/MANGLORE_NDVI_JAN/MANGLORE_NDVI_JAN_{year}_{size}.webp"
+    }
+  },
+  "sizes": {
+    "playback": "med",
+    "detail": "full"
+  },
+  "clipped_to_district": true
+}

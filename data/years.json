@@ -1,0 +1,33 @@
+{
+  "years": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026
+  ],
+  "products": [
+    "TCC",
+    "FCC"
+  ],
+  "bounds": [
+    [
+      12.828396,
+      74.784133
+    ],
+    [
+      13.048262,
+      75.012329
+    ]
+  ],
+  "path_pattern": "data/{product}/{product}_{year}_{size}.webp",
+  "sizes": {
+    "playback": "med",
+    "detail": "full"
+  },
+  "clipped_to_district": true
+}
